@@ -1,0 +1,226 @@
+body{
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* keeps calculator centered vertically */
+    position: relative;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* layered background: sun glow, sky gradient, then SVG mountains at the bottom */
+    background-color: #ffecd2;
+    background-image:
+        radial-gradient(circle at 20% 15%, rgba(255,235,153,0.9) 0%, rgba(255,235,153,0.0) 35%),
+        radial-gradient(circle at 80% 80%, rgba(255,140,0,0.4) 0%, rgba(255,140,0,0) 40%),
+        linear-gradient(180deg, #fcb045 0%, #fd1d1d 25%, #833ab4 50%, #4a00e0 75%, #150e56 100%),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><rect width="800" height="400" fill="transparent"/><circle cx="640" cy="70" r="50" fill="%23FFD166"/><path d="M0 300 L170 130 L320 300 Z" fill="%234a5a6a"/><path d="M240 300 L420 110 L600 300 Z" fill="%23384b60"/><path d="M520 300 L680 160 L800 300 Z" fill="%2364636f"/><rect x="0" y="300" width="800" height="100" fill="%230f1720"/></svg>');
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* Heading style adjusted for contrast over the sky */
+h1 {
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    margin: 0 0 8px 0;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.container {
+    background-color: #947578;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    width: 320px;
+    font-size: small;
+    text-align: center;
+    max-height: 95vh;
+    overflow-y: auto;
+}
+
+/* Illustration Styling */
+.illustration {
+    width: 100px;
+    height: 120px;
+    margin: 0 auto 10px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.illustration svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+button {
+    background-color: blue;
+    color: aqua;
+    padding: 8px 16px;
+    cursor: pointer;/*the hand icon */
+    transition: 0.3s;/*makes the color change smooth */
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+button:hover {
+    background-color: #0056b3;
+    color: white;
+}
+
+
+
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 3px;
+    font-size: 0.9rem;
+}
+
+.results {
+    background: linear-gradient(135deg, #f0f4ff 0%, #e8ecff 100%);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 10px 0;
+    border-left: 5px solid #667eea;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.15);
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+    font-size: 0.9rem;
+}
+
+.result-item:last-child {
+    border-bottom: none;
+}
+
+.result-item span:first-child {
+    color: #555;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.result-item span:last-child {
+    color: #667eea;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* Mathematical Symbols Decoration */
+.math-symbol {
+    position: fixed;
+    font-size: 4rem;
+    opacity: 0.1;
+    pointer-events: none;
+    font-weight: bold;
+    color: white;
+    z-index: -1;
+}
+
+.symbol-1 {
+    top: 10%;
+    left: 5%;
+    animation: float 6s ease-in-out infinite;
+}
+
+.symbol-2 {
+    top: 20%;
+    right: 8%;
+    animation: float 7s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.symbol-3 {
+    top: 50%;
+    left: 3%;
+    animation: float 8s ease-in-out infinite;
+    animation-delay: 2s;
+}
+
+.symbol-4 {
+    top: 70%;
+    right: 5%;
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 1.5s;
+}
+
+.symbol-5 {
+    top: 15%;
+    right: 15%;
+    animation: float 7s ease-in-out infinite;
+    animation-delay: 2.5s;
+}
+
+.symbol-6 {
+    bottom: 15%;
+    left: 10%;
+    animation: float 9s ease-in-out infinite;
+    animation-delay: 0.5s;
+}
+
+.symbol-7 {
+    bottom: 20%;
+    right: 12%;
+    animation: float 8s ease-in-out infinite;
+    animation-delay: 3s;
+}
+
+.symbol-8 {
+    top: 60%;
+    right: 20%;
+    animation: float 7s ease-in-out infinite;
+    animation-delay: 1.2s;
+}
+
+.symbol-9 {
+    bottom: 10%;
+    left: 25%;
+    animation: float 6.5s ease-in-out infinite;
+    animation-delay: 2s;
+}
+
+.symbol-10 {
+    top: 40%;
+    left: 50%;
+    animation: float 8.5s ease-in-out infinite;
+    animation-delay: 0.8s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0px,0px) rotate(0deg);
+    }
+    25% {
+        transform: translate(15px,-20px) rotate(5deg);
+    }
+    50% {
+        transform: translate(0px,-30px) rotate(10deg);
+    }
+    75% {
+        transform: translate(-15px,-20px) rotate(-5deg);
+    }
+}
